@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darkroom — Image Editor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">◆ DARKROOM</span>
+    </div>
+    <div class="topbar-center" id="filename-display">no image loaded</div>
+    <div class="topbar-right">
+      <button class="btn-ghost" id="btn-open">Open</button>
+      <button class="btn-ghost" id="btn-reset">Reset</button>
+      <button class="btn-accent" id="btn-save">Export</button>
+      <input type="file" id="file-input" accept="image/*" hidden />
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: Tools -->
+    <aside class="panel panel-left">
+      <p class="panel-label">TOOLS</p>
+
+      <div class="tool-group">
+        <button class="tool-btn active" id="tool-crop" title="Crop">
+          <svg viewBox="0 0 24 24"><path d="M6 2v14h14v-2H8V2H6zm12 18v-4h-2v4h-4v2h4c1.1 0 2-.9 2-2zM2 8h2v2H2zm0 4h2v2H2zm16 0h2v2h-2zm0-4h2v2h-2z"/></svg>
+          <span>Crop</span>
+        </button>
+        <button class="tool-btn" id="tool-flip-h" title="Flip Horizontal">
+          <svg viewBox="0 0 24 24"><path d="M15 21h2v-2h-2v2zm4-12h2V7h-2v2zM3 5v14c0 1.1.9 2 2 2h4v-2H5V5h4V3H5c-1.1 0-2 .9-2 2zm16-2v2h2c0-1.1-.9-2-2-2zm-8 20h2V1h-2v22zm8-6h2v-2h-2v2zM15 5h2V3h-2v2zm4 8h2v-2h-2v2zm0 8c1.1 0 2-.9 2-2h-2v2z"/></svg>
+          <span>Flip H</span>
+        </button>
+        <button class="tool-btn" id="tool-flip-v" title="Flip Vertical">
+          <svg viewBox="0 0 24 24"><path d="M21 15v2h2v-2h-2zM9 3H7v2h2V3zM5 19c0 1.1.9 2 2 2v-2H5zm0-4H3v2h2v-2zM5 7H3v2h2V7zM5 3C3.9 3 3 3.9 3 5h2V3zm14 16h2v-2h-2v2zm0-16v2h2c0-1.1-.9-2-2-2zM1 11v2h22v-2H1zm14-8h2V1h-2v2zm0 18h2v-2h-2v2zm4-8h2V9h-2v2zm0 8c1.1 0 2-.9 2-2h-2v2zM9 21h2v-2H9v2z"/></svg>
+          <span>Flip V</span>
+        </button>
+        <button class="tool-btn" id="tool-rotate-l" title="Rotate Left">
+          <svg viewBox="0 0 24 24"><path d="M7.11 8.53L5.7 7.11C4.8 8.27 4.24 9.61 4.07 11h2.02c.14-.87.49-1.72 1.02-2.47zM6.09 13H4.07c.17 1.39.72 2.73 1.62 3.89l1.41-1.42c-.52-.75-.87-1.59-1.01-2.47zm1.01 5.32c1.16.9 2.51 1.44 3.9 1.61V17.9c-.87-.15-1.71-.49-2.46-1.03L7.1 18.32zM13 4.07V1L8.45 5.55 13 10V6.09c2.84.48 5 2.94 5 5.91s-2.16 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93s-3.05-7.44-7-7.93z"/></svg>
+          <span>Rotate ↺</span>
+        </button>
+        <button class="tool-btn" id="tool-rotate-r" title="Rotate Right">
+          <svg viewBox="0 0 24 24"><path d="M15.55 5.55L11 1v3.07C7.06 4.56 4 7.92 4 12s3.05 7.44 7 7.93v-2.02c-2.84-.48-5-2.94-5-5.91s2.16-5.43 5-5.91V10l4.55-4.45zM19.93 11c-.17-1.39-.72-2.73-1.62-3.89l-1.42 1.42c.54.75.88 1.6 1.02 2.47h2.02zM13 17.9v2.02c1.39-.17 2.74-.71 3.9-1.61l-1.44-1.44c-.75.54-1.59.89-2.46 1.03zm3.89-2.42l1.42 1.41c.9-1.16 1.45-2.5 1.62-3.89h-2.02c-.14.87-.48 1.72-1.02 2.48z"/></svg>
+          <span>Rotate ↻</span>
+        </button>
+      </div>
+
+      <div class="tool-divider"></div>
+
+      <div class="tool-group">
+        <button class="tool-btn" id="tool-draw" title="Draw">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span>Draw</span>
+        </button>
+        <button class="tool-btn" id="tool-text" title="Add Text">
+          <svg viewBox="0 0 24 24"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/></svg>
+          <span>Text</span>
+        </button>
+      </div>
+
+      <!-- Draw sub-options -->
+      <div class="sub-options" id="draw-options" style="display:none;">
+        <label class="sub-label">Color</label>
+        <input type="color" id="draw-color" value="#ff3b3b" class="color-pick" />
+        <label class="sub-label">Size</label>
+        <input type="range" id="draw-size" min="1" max="30" value="4" class="slider" />
+        <span class="slider-val" id="draw-size-val">4px</span>
+      </div>
+
+      <!-- Text sub-options -->
+      <div class="sub-options" id="text-options" style="display:none;">
+        <label class="sub-label">Color</label>
+        <input type="color" id="text-color" value="#ffffff" class="color-pick" />
+        <label class="sub-label">Size</label>
+        <input type="range" id="text-size" min="10" max="80" value="24" class="slider" />
+        <span class="slider-val" id="text-size-val">24px</span>
+        <label class="sub-label">Text</label>
+        <input type="text" id="text-input" placeholder="Your text..." class="text-input" />
+        <p class="sub-hint">Click image to place</p>
+      </div>
+
+      <!-- Crop sub-options -->
+      <div class="sub-options" id="crop-options">
+        <label class="sub-label">Aspect</label>
+        <select id="crop-aspect" class="select-input">
+          <option value="free">Free</option>
+          <option value="1:1">1 : 1</option>
+          <option value="4:3">4 : 3</option>
+          <option value="16:9">16 : 9</option>
+          <option value="3:2">3 : 2</option>
+        </select>
+        <button class="btn-accent full-w" id="btn-apply-crop" style="margin-top:10px;" disabled>Apply Crop</button>
+        <button class="btn-ghost full-w" id="btn-cancel-crop" style="margin-top:6px;" disabled>Cancel</button>
+      </div>
+
+    </aside>
+
+    <!-- CENTER: Canvas -->
+    <section class="canvas-area">
+      <div class="canvas-shell" id="canvas-shell">
+        <div class="drop-hint" id="drop-hint">
+          <div class="drop-icon">⬡</div>
+          <p>Drop an image here</p>
+          <span>or use Open above</span>
+        </div>
+        <canvas id="main-canvas"></canvas>
+        <!-- Crop overlay -->
+        <div id="crop-overlay" class="crop-overlay" style="display:none;">
+          <div id="crop-box" class="crop-box">
+            <div class="crop-handle tl"></div>
+            <div class="crop-handle tr"></div>
+            <div class="crop-handle bl"></div>
+            <div class="crop-handle br"></div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-info" id="canvas-info"></div>
+    </section>
+
+    <!-- RIGHT PANEL: Adjustments -->
+    <aside class="panel panel-right">
+      <p class="panel-label">ADJUSTMENTS</p>
+
+      <div class="sliders-list">
+        <div class="adj-row">
+          <span class="adj-name">Brightness</span>
+          <span class="adj-val" id="val-brightness">0</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="brightness" min="-100" max="100" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Contrast</span>
+          <span class="adj-val" id="val-contrast">0</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="contrast" min="-100" max="100" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Saturation</span>
+          <span class="adj-val" id="val-saturation">0</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="saturation" min="-100" max="100" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Sharpness</span>
+          <span class="adj-val" id="val-sharpness">0</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="sharpness" min="0" max="10" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Blur</span>
+          <span class="adj-val" id="val-blur">0</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="blur" min="0" max="20" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Sepia</span>
+          <span class="adj-val" id="val-sepia">0%</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="sepia" min="0" max="100" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Grayscale</span>
+          <span class="adj-val" id="val-grayscale">0%</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="grayscale" min="0" max="100" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Hue Rotate</span>
+          <span class="adj-val" id="val-hue">0°</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="hue" min="0" max="360" value="0" />
+
+        <div class="adj-row">
+          <span class="adj-name">Opacity</span>
+          <span class="adj-val" id="val-opacity">100%</span>
+        </div>
+        <input type="range" class="slider adj-slider" id="opacity" min="0" max="100" value="100" />
+      </div>
+
+      <div class="tool-divider"></div>
+      <p class="panel-label">FILTERS</p>
+      <div class="filter-grid">
+        <button class="filter-btn active" data-filter="none">None</button>
+        <button class="filter-btn" data-filter="vivid">Vivid</button>
+        <button class="filter-btn" data-filter="cool">Cool</button>
+        <button class="filter-btn" data-filter="warm">Warm</button>
+        <button class="filter-btn" data-filter="fade">Fade</button>
+        <button class="filter-btn" data-filter="noir">Noir</button>
+      </div>
+
+      <div class="tool-divider"></div>
+      <p class="panel-label">EXPORT</p>
+      <div class="export-row">
+        <select id="export-format" class="select-input">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WebP</option>
+        </select>
+        <select id="export-quality" class="select-input">
+          <option value="1">Max</option>
+          <option value="0.85" selected>High</option>
+          <option value="0.6">Med</option>
+        </select>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
